@@ -1,0 +1,84 @@
+{
+  "suppliers": [
+    {
+      "supplier_id": "SUP01",
+      "nama": "CV Sumber Pangan",
+      "kota": "Bandung",
+      "kontak": {
+        "telepon": "083781106204",
+        "email": "cvsumberpangan@supplier.id"
+      },
+      "lead_time_hari": 3
+    },
+    {
+      "supplier_id": "SUP02",
+      "nama": "UD Makmur Jaya",
+      "kota": "Cimahi",
+      "kontak": {
+        "telepon": "083187823069",
+        "email": "udmakmurjaya@supplier.id"
+      },
+      "lead_time_hari": 5
+    },
+    {
+      "supplier_id": "SUP03",
+      "nama": "PT Distribusi Nusantara",
+      "kota": "Jakarta",
+      "kontak": {
+        "telepon": "082875784190",
+        "email": "ptdistribusinusantara@supplier.id"
+      },
+      "lead_time_hari": 4
+    },
+    {
+      "supplier_id": "SUP04",
+      "nama": "Toko Grosir Sinar",
+      "kota": "Bandung",
+      "kontak": {
+        "telepon": "082265156772",
+        "email": "tokogrosirsinar@supplier.id"
+      },
+      "lead_time_hari": 5
+    },
+    {
+      "supplier_id": "SUP05",
+      "nama": "CV Berkah Abadi",
+      "kota": "Garut",
+      "kontak": {
+        "telepon": "083747992850",
+        "email": "cvberkahabadi@supplier.id"
+      },
+      "lead_time_hari": 2
+    },
+    {
+      "supplier_id": "SUP06",
+      "nama": "UD Tani Sejahtera",
+      "kota": "Lembang",
+      "kontak": {
+        "telepon": "085739149346",
+        "email": "udtanisejahtera@supplier.id"
+      },
+      "lead_time_hari": 1
+    },
+    {
+      "supplier_id": "SUP07",
+      "nama": "PT Segar Selalu",
+      "kota": "Bandung",
+      "kontak": {
+        "telepon": "089325152468",
+        "email": "ptsegarselalu@supplier.id"
+      },
+      "lead_time_hari": 3
+    },
+    {
+      "supplier_id": "SUP08",
+      "nama": "CV Rumah Bersih",
+      "kota": "Sumedang",
+      "kontak": {
+        "telepon": "083430445566",
+        "email": "cvrumahbersih@supplier.id"
+      },
+      "lead_time_hari": 3
+    }
+  ]
+}
