@@ -6,7 +6,7 @@ UAS Project-Based Programming (Python) · Prog6 Reguler · PY-1 · NIM 261116000
 
 ## Hasil impor data awal
 
-Jalankan `main.py` untuk membuat ulang lima file di `output/` dari data sumber.
+Jalankan `main.py` untuk membuat ulang lima file impor dan tiga laporan di `output/`.
 File asli di `data/` tetap utuh. Jumlah diterima dan ditolak berasal dari impor dataset PY-1.
 
 | Data | Diterima | Ditolak | File hasil |
@@ -75,15 +75,24 @@ Kolom jenis menentukan arah mutasi. MV0005 dan MV0134 memiliki keterangan pembel
 meski jenisnya KELUAR. Keduanya diberi peringatan. MV0005 diterima dan MV0134 ditolak
 karena saldo tidak cukup. Tanggal 11/05/2025 ditolak karena ambigu.
 
-## Rencana laporan
+## Laporan inventori
 
-Daftar restock memuat pemasok dan perkiraan kedatangan hari ini ditambah lead time.
-Jumlahkan stok akhir dikali harga beli per kategori. Urutkan lima produk berdasarkan
-jumlah unit KELUAR karena Penjualan, dengan mengecualikan barang rusak atau kedaluwarsa.
+| File CSV | Perhitungan di services.py | Hasil data awal |
+|---|---|---|
+| `inventory_value.csv` | Inventory.category_values menjumlahkan stok akhir × harga beli per kategori dalam rupiah. | Rp55.789.000 dari 9 kategori |
+| `restock.csv` | Inventory.restock_list menggunakan Product.needs_restock untuk memilih stok di bawah minimum. | BRK-014 kurang 19 bungkus dan BRK-017 kurang 14 kaleng |
+| `top_sales.csv` | top_sales menjumlahkan unit KELUAR dengan keterangan Penjualan per SKU menggunakan Counter. | Sarden Kaleng 155g memimpin dengan 23 kaleng |
+
+Kekurangan adalah jumlah untuk mencapai batas minimum. Tanggal pesan diasumsikan
+sama dengan tanggal lokal saat program dijalankan. Estimasi tiba menambahkan
+lead time pemasok dalam hari kalender. Jalankan ulang program untuk memperbarui tanggal.
+Peringkat penjualan mengabaikan barang rusak dan mutasi yang ditolak. Jika jumlah
+terjual sama, SKU yang lebih kecil secara alfabetis didahulukan.
 
 ## Penggunaan AI
 
 ChatGPT (Codex) membantu membaca panduan, memeriksa data, menyusun desain, menulis
-kode impor, dokumentasi dan tes. Verifikasi mencakup penghitungan ulang saldo tiap SKU,
+kode impor, laporan, dokumentasi dan tes. Ketiga laporan diperiksa ulang dengan
+kueri SQLite terpisah atas CSV bersih. Verifikasi mencakup penghitungan ulang saldo tiap SKU,
 perbandingan file hasil dua impor, pemeriksaan Ruff dan uji endpoint data awal dengan
 Flask test client. Jalankan `python -m pytest -q` dalam lingkungan virtual untuk mengulang tes.

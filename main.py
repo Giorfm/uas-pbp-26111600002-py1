@@ -1,8 +1,10 @@
 """Impor dan validasi data StokKu."""
 
 from collections import Counter
+from datetime import date
 
 from cleaning import MOVEMENT_FIELDS, PRODUCT_FIELDS, clean_movements, clean_products
+from services import top_sales
 from storage import OUTPUT, load_data, write_csv, write_json
 
 
@@ -20,7 +22,7 @@ def save_results(folder, name, fields, accepted, rejected, warnings):
     }
 
 
-def run_import(folder=OUTPUT):
+def run_import(folder=OUTPUT, today=None):
     """Hitung ulang semua saldo dari data sumber setiap kali program dijalankan."""
     products, movements, suppliers = load_data()
     inventory, clean, rejected, warnings = clean_products(products, suppliers)
@@ -42,6 +44,31 @@ def run_import(folder=OUTPUT):
         ),
     }
     write_json(folder / "import_summary.json", summary)
+    write_csv(
+        folder / "inventory_value.csv",
+        ("kategori", "nilai_persediaan"),
+        inventory.category_values(clean),
+    )
+    write_csv(
+        folder / "restock.csv",
+        (
+            "sku",
+            "nama_produk",
+            "stok_akhir",
+            "stok_minimum",
+            "kekurangan",
+            "satuan",
+            "supplier",
+            "tanggal_pesan",
+            "estimasi_tiba",
+        ),
+        inventory.restock_list(clean, suppliers, today or date.today()),
+    )
+    write_csv(
+        folder / "top_sales.csv",
+        ("peringkat", "sku", "nama_produk", "jumlah_terjual", "satuan"),
+        top_sales(clean, valid),
+    )
     return summary
 
 
