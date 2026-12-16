@@ -22,3 +22,21 @@ def load_data() -> tuple[list, list, list]:
         read_csv(DATA / "stock_movements_seed.csv"),
         suppliers,
     )
+
+
+OUTPUT = DATA.parent / "output"
+
+
+def write_csv(path, fields, rows):
+    """Tulis header meski tidak ada baris data."""
+    with path.open("w", encoding="utf-8", newline="") as target:
+        writer = csv.DictWriter(target, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def write_json(path, data):
+    """Simpan ringkasan impor dengan indentasi."""
+    with path.open("w", encoding="utf-8", newline="") as target:
+        json.dump(data, target, ensure_ascii=False, indent=2)
+        target.write("\n")

@@ -1,0 +1,8 @@
+baris,sku,nama_produk,kategori,satuan,harga_beli,harga_jual,stok_awal,stok_minimum,supplier_id,stok_akhir,kolom_tambahan,alasan
+11,BRK-010,Saus Sambal 340ml,Bumbu,botol,11000,,67,15,SUP02,,,harga_jual kosong.
+24,BRK-023,Sabun Cuci Piring 780ml,Kebersihan,pouch,13000,15900,-4,20,SUP06,,,stok_awal minimal 0.
+35,BRK-034,Tahu Putih isi 10,Makanan Segar,pak,6500,8500,dua puluh,5,SUP05,,,stok_awal harus berupa bilangan bulat.
+42,BRK-041,Wafer Cokelat,Makanan Ringan,bungkus,7000,,30,10,SUP03,,,harga_jual kosong.
+46,BRK-045,Minuman Isotonik 500ml,Minuman,botol,6000,7500,63,10,SUP15,,,Supplier tidak terdaftar.
+50,BRK-013,Mi Instan Goreng (input ulang),Makanan Instan,bungkus,2900,3500,63,10,SUP07,,,SKU sudah terdaftar.
+51,BRK-027,Tisu Gulung isi 4 (input ulang),Kebersihan,pak,11000,13500,71,20,SUP02,,,SKU sudah terdaftar.

@@ -4,10 +4,19 @@ UAS Project-Based Programming (Python) · Prog6 Reguler · PY-1 · NIM 261116000
 
 [Repositori GitHub](https://github.com/Giorfm/uas-pbp-26111600002-py1)
 
-## Tahap awal
+## Hasil impor data awal
 
-Program membaca data asli tanpa mengubah file, menghitung SKU unik dan menemukan duplikat.
-Aturan mutasi sudah diuji secara terpisah. Proses impor lengkap dan laporan masih dalam rancangan.
+Jalankan `main.py` untuk membuat ulang lima file di `output/` dari data sumber.
+File asli di `data/` tetap utuh. Jumlah diterima dan ditolak berasal dari impor dataset PY-1.
+
+| Data | Diterima | Ditolak | File hasil |
+|---|---:|---:|---|
+| Produk | 43 | 7 | `products_clean.csv`, `products_rejected.csv` |
+| Mutasi | 242 | 58 | `movements_clean.csv`, `movements_rejected.csv` |
+
+`import_summary.json` memuat jumlah per alasan serta peringatan. CSV penolakan menyimpan
+nomor baris (header dihitung sebagai baris 1), nilai asal, dan alasan pertama.
+Kolom stok_akhir di produk bersih dihitung setelah seluruh mutasi yang diterima.
 
 ## Cara menjalankan
 
@@ -30,7 +39,7 @@ Untuk menjalankan API dan pemeriksaan kode, pasang dependensi terlebih dahulu.
 Respons yang diharapkan dari [GET /api/data-awal](http://127.0.0.1:5000/api/data-awal)
 adalah `{"produk":50,"mutasi":300,"pemasok":8}`. Angka ini menunjukkan jumlah sebelum validasi.
 
-## Temuan data dan rencana validasi
+## Temuan data dan keputusan validasi
 
 | Temuan | Keputusan |
 |---|---|
@@ -44,8 +53,8 @@ adalah `{"produk":50,"mutasi":300,"pemasok":8}`. Angka ini menunjukkan jumlah se
 
 ## Desain
 
-- `main.py` mengatur pemeriksaan awal. `storage.py` membaca CSV dan JSON dari `data/`.
-- `cleaning.py` menyeragamkan kode. Validasi per baris akan menangkap kesalahan dan menyimpan alasannya.
+- `main.py` mengatur impor dan pembuatan ringkasan. `storage.py` membaca CSV dan JSON dari `data/`.
+- `cleaning.py` menyeragamkan kode. Validasi per baris menangkap kesalahan dan menyimpan alasannya.
 - `models.py` berisi Product dengan SKU, stok dan batas minimum. Metode needs_restock memeriksa stok < minimum.
 - `services.py` berisi Inventory. Metode add mencegah SKU ganda. Metode move menerima MASUK atau KELUAR dalam jumlah bulat positif. StockError di `exceptions.py` menjaga saldo tetap sama saat mutasi ditolak.
 - `app.py` menyediakan API JSON. `tests/` memeriksa normalisasi dan logika stok.
@@ -53,16 +62,28 @@ adalah `{"produk":50,"mutasi":300,"pemasok":8}`. Angka ini menunjukkan jumlah se
 List mempertahankan urutan baris. Tuple mengembalikan tiga kelompok data dalam urutan tetap.
 Dict menghubungkan SKU dengan produk. Set membatasi pilihan jenis mutasi.
 
-## Rencana keluaran
+## Urutan pemrosesan
 
-Proses mutasi menurut tanggal dan urutan baris pada tanggal yang sama. Simpan data bersih,
-baris ditolak beserta alasan, ringkasan impor dan laporan di `output/`.
+Produk divalidasi sebelum mutasi. Sebanyak 37 mutasi merujuk ke SKU yang tidak ada
+dalam inventori valid, termasuk produk yang ditolak saat impor. Mutasi diproses
+menurut tanggal, lalu urutan baris pada tanggal yang sama. Hanya ID mutasi yang
+berhasil diterapkan yang dicatat dalam set untuk mencegah penghitungan ganda.
+
+StockError mewarisi ValueError sehingga penanganan kesalahan per baris juga menangkap
+pelanggaran aturan stok. Sebanyak 15 mutasi ditolak karena stok tidak mencukupi.
+Kolom jenis menentukan arah mutasi. MV0005 dan MV0134 memiliki keterangan pembelian
+meski jenisnya KELUAR. Keduanya diberi peringatan. MV0005 diterima dan MV0134 ditolak
+karena saldo tidak cukup. Tanggal 11/05/2025 ditolak karena ambigu.
+
+## Rencana laporan
+
 Daftar restock memuat pemasok dan perkiraan kedatangan hari ini ditambah lead time.
 Jumlahkan stok akhir dikali harga beli per kategori. Urutkan lima produk berdasarkan
 jumlah unit KELUAR karena Penjualan, dengan mengecualikan barang rusak atau kedaluwarsa.
 
 ## Penggunaan AI
 
-ChatGPT (Codex) membantu membaca panduan, memeriksa data, menyusun desain, menulis kode awal,
-dokumentasi dan tes. Verifikasi awal dilakukan dengan menjalankan main.py dan unittest,
-termasuk pemeriksaan bahwa transaksi melebihi stok tidak mengubah saldo. API belum diuji.
+ChatGPT (Codex) membantu membaca panduan, memeriksa data, menyusun desain, menulis
+kode impor, dokumentasi dan tes. Verifikasi mencakup penghitungan ulang saldo tiap SKU,
+perbandingan file hasil dua impor, pemeriksaan Ruff dan uji endpoint data awal dengan
+Flask test client. Jalankan `python -m pytest -q` dalam lingkungan virtual untuk mengulang tes.

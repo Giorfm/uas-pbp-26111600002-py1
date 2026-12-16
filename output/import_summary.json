@@ -1,0 +1,36 @@
+{
+  "produk": {
+    "total": 50,
+    "diterima": 43,
+    "ditolak": 7,
+    "alasan": {
+      "harga_jual kosong.": 2,
+      "stok_awal minimal 0.": 1,
+      "stok_awal harus berupa bilangan bulat.": 1,
+      "Supplier tidak terdaftar.": 1,
+      "SKU sudah terdaftar.": 2
+    },
+    "peringatan": [
+      "BRK-006: harga jual di bawah harga beli.",
+      "BRK-018: harga jual di bawah harga beli.",
+      "BRK-031: harga jual di bawah harga beli."
+    ]
+  },
+  "mutasi": {
+    "total": 300,
+    "diterima": 242,
+    "ditolak": 58,
+    "alasan": {
+      "SKU tidak ditemukan.": 37,
+      "Tanggal tidak valid, gunakan YYYY-MM-DD.": 3,
+      "jumlah harus berupa bilangan bulat.": 1,
+      "Jenis mutasi tidak dikenal.": 1,
+      "Stok tidak mencukupi.": 15,
+      "jumlah kosong.": 1
+    },
+    "peringatan": [
+      "MV0005: jenis KELUAR dengan keterangan pembelian.",
+      "MV0134: jenis KELUAR dengan keterangan pembelian."
+    ]
+  }
+}

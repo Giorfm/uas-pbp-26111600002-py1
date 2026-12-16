@@ -1,20 +1,52 @@
-"""Pemeriksaan awal data inventori."""
+"""Impor dan validasi data StokKu."""
 
 from collections import Counter
 
-from cleaning import normalize_code
-from storage import load_data
+from cleaning import MOVEMENT_FIELDS, PRODUCT_FIELDS, clean_movements, clean_products
+from storage import OUTPUT, load_data, write_csv, write_json
 
 
-def main():
-    """Tampilkan jumlah data mentah dan kode produk berulang."""
+def save_results(folder, name, fields, accepted, rejected, warnings):
+    """Tulis dua CSV dan rangkum hasil untuk satu jenis data."""
+    write_csv(folder / f"{name}_clean.csv", fields, accepted)
+    columns = ("baris", *fields, "kolom_tambahan", "alasan")
+    write_csv(folder / f"{name}_rejected.csv", columns, rejected)
+    return {
+        "total": len(accepted) + len(rejected),
+        "diterima": len(accepted),
+        "ditolak": len(rejected),
+        "alasan": dict(Counter(row["alasan"] for row in rejected)),
+        "peringatan": warnings,
+    }
+
+
+def run_import(folder=OUTPUT):
+    """Hitung ulang semua saldo dari data sumber setiap kali program dijalankan."""
     products, movements, suppliers = load_data()
-    counts = Counter(normalize_code(row["sku"]) for row in products)
-    duplicates = sorted(sku for sku, count in counts.items() if count > 1)
-    print(f"Produk mentah: {len(products)} baris, {len(counts)} SKU unik")
-    print(f"Mutasi: {len(movements)} | Pemasok: {len(suppliers)}")
-    print("SKU berulang:", ", ".join(duplicates) or "tidak ada")
+    inventory, clean, rejected, warnings = clean_products(products, suppliers)
+    valid, invalid, notes = clean_movements(movements, inventory)
+    for row in clean:
+        row["stok_akhir"] = inventory.products[row["sku"]].stock
+    folder.mkdir(exist_ok=True, parents=True)
+    summary = {
+        "produk": save_results(
+            folder,
+            "products",
+            (*PRODUCT_FIELDS, "stok_akhir"),
+            clean,
+            rejected,
+            warnings,
+        ),
+        "mutasi": save_results(
+            folder, "movements", MOVEMENT_FIELDS, valid, invalid, notes
+        ),
+    }
+    write_json(folder / "import_summary.json", summary)
+    return summary
 
 
 if __name__ == "__main__":
-    main()
+    for name, result in run_import().items():
+        print(f"{name}: {result['diterima']} diterima, {result['ditolak']} ditolak")
+        for message in result["peringatan"]:
+            print("Peringatan:", message)

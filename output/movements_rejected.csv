@@ -1,0 +1,59 @@
+baris,movement_id,tanggal,sku,jenis,jumlah,keterangan,kolom_tambahan,alasan
+7,MV0164,2025-11-01,BRK-010,MASUK,10,Pembelian dari supplier,,SKU tidak ditemukan.
+12,MV0227,2025-11-01,BRK-041,KELUAR,5,Penjualan,,SKU tidak ditemukan.
+17,MV0015,2025-11-02,BRK-099,KELUAR,2,Penjualan,,SKU tidak ditemukan.
+28,MV0257,2025-11-02,BRK-010,KELUAR,5,Penjualan,,SKU tidak ditemukan.
+32,MV0111,2025-11-31,BRK-005,MASUK,16,Pembelian dari supplier,,"Tanggal tidak valid, gunakan YYYY-MM-DD."
+33,MV0144,2025-11-03,BRK-041,KELUAR,1,Penjualan,,SKU tidak ditemukan.
+44,MV0126,2025-11-04,BRK-010,KELUAR,2,Rusak/kadaluarsa,,SKU tidak ditemukan.
+51,MV0039,2025-11-05,BRK-034,KELUAR,1,Penjualan,,SKU tidak ditemukan.
+54,MV0155,2025-11-05,BRK-034,MASUK,10,Pembelian dari supplier,,SKU tidak ditemukan.
+56,MV0211,2025-11-05,BRK-041,MASUK,23,Pembelian dari supplier,,SKU tidak ditemukan.
+62,MV0299,2025-11-05,BRK-047,KELUAR,lima,Penjualan,,jumlah harus berupa bilangan bulat.
+63,MV0040,2025-11-06,BRK-034,KELUAR,1,Rusak/kadaluarsa,,SKU tidak ditemukan.
+68,MV0194,2025-11-06,BRK-041,KELUAR,2,Penjualan,,SKU tidak ditemukan.
+70,MV0230,2025-11-06,BRK-041,KELUAR,4,Rusak/kadaluarsa,,SKU tidak ditemukan.
+77,MV0081,2025-11-07,BRK-023,MASUK,19,Pembelian dari supplier,,SKU tidak ditemukan.
+81,MV0146,2025-11-07,BRK-010,MASUK,36,Pembelian dari supplier,,SKU tidak ditemukan.
+90,MV0059,2025-11-08,BRK-000,KELUAR,5,Penjualan,,SKU tidak ditemukan.
+94,MV0141,2025-11-08,BRK-034,KELUAR,5,Penjualan,,SKU tidak ditemukan.
+96,MV0156,2025-11-08,BRK-034,KELUAR,4,Rusak/kadaluarsa,,SKU tidak ditemukan.
+102,MV0278,2025-11-08,BRK-039,RETUR,1,Penjualan,,Jenis mutasi tidak dikenal.
+104,MV0007,2025-11-09,BRK-012,KELUAR,3,Penjualan,,Stok tidak mencukupi.
+107,MV0082,2025-11-09,BRK-018,KELUAR,2,Penjualan,,Stok tidak mencukupi.
+114,MV0237,2025-11-09,BRK-045,MASUK,12,Pembelian dari supplier,,SKU tidak ditemukan.
+116,MV0008,2025-11-10,BRK-041,MASUK,19,Pembelian dari supplier,,SKU tidak ditemukan.
+118,MV0043,2025-11-10,BRK-012,KELUAR,3,Rusak/kadaluarsa,,Stok tidak mencukupi.
+122,MV0098,2025-11-10,BRK-040,KELUAR,500,Penjualan,,Stok tidak mencukupi.
+124,MV0153,2025-11-10,BRK-017,KELUAR,4,Penjualan,,Stok tidak mencukupi.
+130,MV0016,2025-11-11,BRK-014,KELUAR,4,Penjualan,,Stok tidak mencukupi.
+134,MV0077,2025-11-11,BRK-045,KELUAR,2,Penjualan,,SKU tidak ditemukan.
+138,MV0132,2025-11-11,BRK-012,KELUAR,3,Penjualan,,Stok tidak mencukupi.
+142,MV0208,2025-11-11,brk-012,KELUAR,4,Penjualan,,Stok tidak mencukupi.
+147,MV0253,2025-11-11,BRK-012,KELUAR,4,Rusak/kadaluarsa,,Stok tidak mencukupi.
+148,MV0283,2025-11-11,BRK-014,KELUAR,5,Penjualan,,Stok tidak mencukupi.
+153,MV0041,2025-11-12,BRK-010,KELUAR,1,Penjualan,,SKU tidak ditemukan.
+160,MV0199,2025-11-12,BRK-010,KELUAR,2,Penjualan,,SKU tidak ditemukan.
+163,MV0216,2025-11-12,BRK-014,KELUAR,4,Rusak/kadaluarsa,,Stok tidak mencukupi.
+165,MV0232,2025-11-12,BRK-023,KELUAR,4,Penjualan,,SKU tidak ditemukan.
+174,MV0110,2025-11-13,BRK-010,MASUK,14,Pembelian dari supplier,,SKU tidak ditemukan.
+176,MV0196,2025-11-13,BRK-034,MASUK,24,Pembelian dari supplier,,SKU tidak ditemukan.
+177,MV0201,2025-11-13,BRK-018,KELUAR,,Penjualan,,jumlah kosong.
+188,MV0085,2025-11-14,BRK-041,MASUK,37,Pembelian dari supplier,,SKU tidak ditemukan.
+192,MV0267,11/05/2025,BRK-018,KELUAR,5,Penjualan,,"Tanggal tidak valid, gunakan YYYY-MM-DD."
+199,MV0090,2025-11-15,BRK-012,KELUAR,3,Penjualan,,Stok tidak mencukupi.
+207,MV0222,2025-11-15,BRK-048,KELUAR,350,Rusak/kadaluarsa,,Stok tidak mencukupi.
+217,MV0066,2025-11-16,BRK-045,MASUK,14,Pembelian dari supplier,,SKU tidak ditemukan.
+224,MV0171,kemarin,BRK-009,MASUK,32,Pembelian dari supplier,,"Tanggal tidak valid, gunakan YYYY-MM-DD."
+230,MV0012,2025-11-17,BRK-041,KELUAR,2,Penjualan,,SKU tidak ditemukan.
+234,MV0072,2025-11-17,BRK-023,KELUAR,3,Penjualan,,SKU tidak ditemukan.
+240,MV0123,2025-11-17,BRK-041,KELUAR,5,Penjualan,,SKU tidak ditemukan.
+248,MV0218,2025-11-17,BRK-041,KELUAR,2,Penjualan,,SKU tidak ditemukan.
+249,MV0241,2025-11-17,BRK-010,KELUAR,5,Penjualan,,SKU tidak ditemukan.
+257,MV0103,2025-11-18,BRK-010,MASUK,19,Pembelian dari supplier,,SKU tidak ditemukan.
+261,MV0205,2025-11-18,BRK-034,MASUK,14,Pembelian dari supplier,,SKU tidak ditemukan.
+262,MV0215,2025-11-18,BRK-77,MASUK,33,Pembelian dari supplier,,SKU tidak ditemukan.
+264,MV0011,2025-11-19,BRK-018,KELUAR,4,Penjualan,,Stok tidak mencukupi.
+267,MV0070,2025-11-19,BRK-023,KELUAR,1,Penjualan,,SKU tidak ditemukan.
+286,MV0117,2025-11-20,BRK-045,MASUK,37,Pembelian dari supplier,,SKU tidak ditemukan.
+290,MV0134,2025-11-20,BRK-047,KELUAR,900,Pembelian dari supplier,,Stok tidak mencukupi.

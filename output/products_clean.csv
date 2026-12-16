@@ -1,0 +1,44 @@
+sku,nama_produk,kategori,satuan,harga_beli,harga_jual,stok_awal,stok_minimum,supplier_id,stok_akhir
+BRK-001,Beras Premium 5kg,Sembako,karung,68000,74500,72,20,SUP06,101
+BRK-002,Beras Medium 5kg,Sembako,karung,58000,63000,33,20,SUP03,155
+BRK-003,Minyak Goreng 1L,Sembako,botol,16500,18900,52,10,SUP06,85
+BRK-004,Minyak Goreng 2L,Sembako,pouch,33000,38900,75,15,SUP08,97
+BRK-005,Gula Pasir 1kg,Sembako,pak,15800,17800,7,10,SUP05,34
+BRK-006,Telur Ayam 1kg,Sembako,kg,26500,26000,16,5,SUP05,60
+BRK-007,Tepung Terigu 1kg,Sembako,pak,11500,13500,21,5,SUP04,96
+BRK-008,Garam 250g,Sembako,pak,3000,3900,54,20,SUP01,28
+BRK-009,Kecap Manis 520ml,Bumbu,botol,19500,22500,73,5,SUP04,162
+BRK-011,Penyedap Rasa 100g,Bumbu,pak,4500,5500,31,10,SUP02,57
+BRK-012,Merica Bubuk 50g,Bumbu,pak,6000,7500,2,20,SUP04,41
+BRK-013,Mi Instan Goreng,Makanan Instan,bungkus,2900,3500,63,10,SUP07,71
+BRK-014,Mi Instan Kuah,Makanan Instan,bungkus,2700,3300,11,20,SUP03,1
+BRK-015,Sarden Kaleng 155g,Makanan Instan,kaleng,8500,10500,60,10,SUP02,48
+BRK-016,Kornet Sapi 198g,Makanan Instan,kaleng,21000,24900,74,15,SUP07,102
+BRK-017,Susu Kental Manis,Minuman,kaleng,10500,12900,7,15,SUP05,1
+BRK-018,Kopi Sachet isi 10,Minuman,renceng,12000,11500,4,10,SUP04,27
+BRK-019,Teh Celup isi 25,Minuman,kotak,6500,8000,63,15,SUP05,83
+BRK-020,Air Mineral 600ml,Minuman,botol,2800,4000,17,20,SUP05,37
+BRK-021,Air Mineral 1500ml,Minuman,botol,4800,6500,67,10,SUP03,118
+BRK-022,Sabun Mandi Batang,Kebersihan,pcs,3200,4000,69,15,SUP04,90
+BRK-024,Deterjen Bubuk 800g,Kebersihan,pak,18000,21500,59,15,SUP07,119
+BRK-025,Pasta Gigi 190g,Kebersihan,pcs,13000,15900,18,15,SUP07,72
+BRK-026,Sampo Sachet isi 12,Kebersihan,renceng,9500,12000,17,10,SUP08,36
+BRK-027,Tisu Gulung isi 4,Kebersihan,pak,11000,13500,71,20,SUP02,104
+BRK-028,Gas LPG 3kg (isi ulang),Kebutuhan Rumah,tabung,19000,22000,67,20,SUP01,89
+BRK-029,Obat Nyamuk Bakar,Kebutuhan Rumah,kotak,6800,8500,42,5,SUP05,87
+BRK-030,Baterai AA isi 2,Kebutuhan Rumah,pak,10000,13000,79,20,SUP06,72
+BRK-031,Korek Api Gas,Kebutuhan Rumah,pcs,2000,1500,24,5,SUP08,24
+BRK-032,Lilin isi 10,Kebutuhan Rumah,pak,7000,9000,65,10,SUP07,178
+BRK-033,Roti Tawar,Makanan Segar,bungkus,13500,16500,12,5,SUP08,34
+BRK-035,Tempe Papan,Makanan Segar,pcs,5000,7000,67,20,SUP06,80
+BRK-036,Bawang Merah 250g,Makanan Segar,pak,10000,12900,17,20,SUP03,72
+BRK-037,Bawang Putih 250g,Makanan Segar,pak,9000,11500,72,15,SUP01,65
+BRK-038,Cabai Rawit 100g,Makanan Segar,pak,5500,7500,11,20,SUP08,112
+BRK-039,Biskuit Kaleng,Makanan Ringan,kaleng,38000,45000,27,20,SUP01,31
+BRK-040,Keripik Singkong 200g,Makanan Ringan,bungkus,8000,10000,70,10,SUP03,65
+BRK-042,Kacang Garing 250g,Makanan Ringan,bungkus,12500,15500,61,10,SUP03,114
+BRK-043,Permen Mint isi 50,Makanan Ringan,toples,15000,18500,32,15,SUP05,24
+BRK-044,Susu UHT 200ml,Minuman,kotak,4800,6000,28,20,SUP01,67
+BRK-046,Popok Bayi M isi 20,Perawatan Bayi,pak,52000,59900,61,15,SUP07,128
+BRK-047,Bedak Bayi 100g,Perawatan Bayi,botol,9000,11500,35,15,SUP02,83
+BRK-048,Minyak Telon 60ml,Perawatan Bayi,botol,19000,22900,37,15,SUP02,48
