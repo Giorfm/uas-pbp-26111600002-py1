@@ -21,23 +21,47 @@ Kolom stok_akhir di produk bersih dihitung setelah seluruh mutasi yang diterima.
 ## Cara menjalankan
 
 Gunakan Python 3.10 atau lebih baru dari folder utama proyek. Jika belum ada lingkungan virtual,
-jalankan `py -3 -m venv .venv`. Pemeriksaan awal dan tes bawaan tidak membutuhkan paket tambahan.
-
-```powershell
-.\.venv\Scripts\python.exe main.py
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-```
-
-Untuk menjalankan API dan pemeriksaan kode, pasang dependensi terlebih dahulu.
+jalankan `py -3 -m venv .venv`. Pasang dependensi sebelum menguji Flask.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe main.py
+.\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m ruff check .
-.\.venv\Scripts\python.exe -m flask --app app run
+.\.venv\Scripts\python.exe app.py
 ```
 
-Respons yang diharapkan dari [GET /api/data-awal](http://127.0.0.1:5000/api/data-awal)
-adalah `{"produk":50,"mutasi":300,"pemasok":8}`. Angka ini menunjukkan jumlah sebelum validasi.
+## API Flask
+
+Di Windows, klik dua kali `Jalankan-StokKu.cmd` untuk memeriksa koneksi dan membuka browser otomatis. Gunakan salah satu cara saja. Biarkan terminal tetap berjalan. Buka [daftar endpoint](http://127.0.0.1:8765/) di browser. Gunakan GET untuk membaca
+hasil impor. Semua alamat berikut relatif terhadap `http://127.0.0.1:8765`.
+Kolom terakhir menampilkan cuplikan respons, termasuk beberapa kolom dari baris pertama.
+
+| Alamat | Kegunaan | Cuplikan JSON |
+|---|---|---|
+| `/` | Daftar alamat | `{"aplikasi":"StokKu"}` |
+| `/api/data-awal` | Jumlah sebelum validasi | `{"produk":50,"mutasi":300,"pemasok":8}` |
+| `/api/impor` | Hasil validasi dan peringatan | `{"produk":{"total":50,"diterima":43,"ditolak":7}}` |
+| `/api/produk` | Produk valid | `{"jumlah":43}` |
+| `/api/produk?q=premium&kategori=Sembako` | Cari sebagian nama atau SKU dan kategori lengkap | `{"jumlah":1,"data":[{"sku":"BRK-001"}]}` |
+| `/api/produk/BRK-001` | Detail berdasarkan SKU | `{"sku":"BRK-001","stok_akhir":101}` |
+| `/api/mutasi?sku=BRK-032&jenis=MASUK` | Riwayat per SKU dan arah | `{"jumlah":5}` |
+| `/api/restock` | Kebutuhan dan estimasi tiba | `{"jumlah":2,"data":[{"sku":"BRK-014","kekurangan":19}]}` |
+| `/api/persediaan` | Nilai per kategori dan total rupiah | `{"total":55789000}` |
+| `/api/terlaris` | Peringkat penjualan | `{"jumlah":5,"data":[{"sku":"BRK-015","jumlah_terjual":23}]}` |
+
+Filter opsional dapat dikombinasikan dan mengabaikan kapitalisasi. Tanpa filter,
+`/api/mutasi` menampilkan 242 mutasi. Unduh laporan dengan membuka
+`/api/restock.csv`, `/api/persediaan.csv` atau `/api/terlaris.csv`.
+API menghitung tanggal tiba dari tanggal akses dan selisih hari pada laporan restock.
+File di folder output tetap mencatat tanggal saat impor terakhir.
+
+Parameter kosong, berulang, tidak dikenal atau jenis mutasi salah menghasilkan HTTP 400.
+Contoh `/api/mutasi?jenis=RETUR` menghasilkan `{"error":"Jenis harus MASUK atau KELUAR."}`.
+SKU yang tidak tersedia seperti `/api/produk/BRK-999` menghasilkan HTTP 404
+dengan `{"error":"Produk tidak ditemukan."}`. Metode yang tidak didukung menghasilkan
+HTTP 405. Jika hasil impor belum tersedia, API mengembalikan HTTP 503. Jalankan ulang
+`main.py` untuk membuat hasil impor.
 
 ## Temuan data dan keputusan validasi
 
@@ -92,7 +116,7 @@ terjual sama, SKU yang lebih kecil secara alfabetis didahulukan.
 ## Penggunaan AI
 
 ChatGPT (Codex) membantu membaca panduan, memeriksa data, menyusun desain, menulis
-kode impor, laporan, dokumentasi dan tes. Ketiga laporan diperiksa ulang dengan
+kode impor, laporan, API Flask, dokumentasi dan tes. Ketiga laporan diperiksa ulang dengan
 kueri SQLite terpisah atas CSV bersih. Verifikasi mencakup penghitungan ulang saldo tiap SKU,
-perbandingan file hasil dua impor, pemeriksaan Ruff dan uji endpoint data awal dengan
+perbandingan file hasil dua impor, pemeriksaan Ruff dan uji filter, respons error dan ekspor CSV dengan
 Flask test client. Jalankan `python -m pytest -q` dalam lingkungan virtual untuk mengulang tes.
