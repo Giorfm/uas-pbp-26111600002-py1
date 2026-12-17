@@ -4,6 +4,8 @@ UAS Project-Based Programming (Python) · Prog6 Reguler · PY-1 · NIM 261116000
 
 [Repositori GitHub](https://github.com/Giorfm/uas-pbp-26111600002-py1)
 
+StokKu membantu Toko Sembako Berkah memeriksa stok, mencatat barang masuk dan keluar, serta menentukan produk yang perlu dipesan kembali. Program mengolah data CSV dan JSON melalui Python dan menyajikan hasilnya lewat API Flask lokal.
+
 ## Hasil impor data awal
 
 Jalankan `main.py` untuk membuat ulang lima file impor dan tiga laporan di `output/`.
@@ -81,7 +83,9 @@ HTTP 405. Jika hasil impor belum tersedia, API mengembalikan HTTP 503. Jalankan 
 - `cleaning.py` menyeragamkan kode. Validasi per baris menangkap kesalahan dan menyimpan alasannya.
 - `models.py` berisi Product dengan SKU, stok dan batas minimum. Metode needs_restock memeriksa stok < minimum.
 - `services.py` berisi Inventory. Metode add mencegah SKU ganda. Metode move menerima MASUK atau KELUAR dalam jumlah bulat positif. StockError di `exceptions.py` menjaga saldo tetap sama saat mutasi ditolak.
-- `app.py` menyediakan API JSON. `tests/` memeriksa normalisasi dan logika stok.
+- `schemas.py` menyatukan definisi kolom untuk pembacaan dan penulisan CSV.
+- `app.py` menangani permintaan JSON dan ekspor CSV. `local_server.py` memeriksa koneksi saat server dimulai.
+- `transactions.py` memvalidasi perubahan dan menyimpan versi lokal beserta laporannya.
 
 List mempertahankan urutan baris. Tuple mengembalikan tiga kelompok data dalam urutan tetap.
 Dict menghubungkan SKU dengan produk. Set membatasi pilihan jenis mutasi.
@@ -163,12 +167,32 @@ Jalankan hanya satu proses server karena kunci transaksi hanya berlaku di dalam
 proses tersebut. Jalankan impor saat server berhenti. Gunakan API di komputer
 lokal karena belum ada autentikasi.
 
+## Pengujian dan verifikasi
+
+Jalankan tes dari folder utama setelah memasang dependensi. Tes impor dan transaksi
+menggunakan direktori sementara sehingga transaksi contoh tidak masuk ke data toko.
+
+| Modul pengujian | Hal yang diperiksa |
+|---|---|
+| `tests/test_cleaning.py` | Normalisasi spasi dan kapitalisasi SKU |
+| `tests/test_import.py` | Duplikat, tanggal, urutan mutasi, saldo akhir serta kecocokan baris dan alasan penolakan dengan data asli |
+| `tests/test_services.py` | Batas restock, barang masuk dan penolakan stok negatif |
+| `tests/test_reports.py` | Nilai persediaan, pergantian tahun, urutan penjualan seri dan pengecualian barang rusak |
+| `tests/test_api.py` | Filter, unduhan CSV serta respons JSON saat laporan hilang atau kolomnya tidak lengkap |
+| `tests/test_transactions.py` | Perubahan produk, pembaruan laporan, input salah dan kegagalan menulis file |
+
+Untuk memeriksa hasil secara manual, buka `output/products_rejected.csv`.
+Baris 24 dari `data/products.csv` berisi BRK-023 dengan stok awal -4.
+Produk itu ditolak dan tidak ikut dihitung dalam laporan persediaan.
+Pada data awal, harga beli BRK-001 adalah Rp68.000 dan stok akhirnya 101 karung,
+sehingga kontribusinya pada kategori Sembako adalah Rp6.868.000.
+
 ## Penggunaan AI
 
 ChatGPT (Codex) membantu membaca panduan, memeriksa data, menyusun desain, menulis
 kode impor, laporan, API Flask, dokumentasi dan tes. Ketiga laporan diperiksa ulang dengan
 kueri SQLite terpisah atas CSV bersih. Verifikasi mencakup penghitungan ulang saldo tiap SKU,
 perbandingan file hasil dua impor, pemeriksaan Ruff dan uji filter, respons error dan ekspor CSV dengan
-Flask test client. Codex membantu menambahkan transaksi lokal yang diuji di folder
+Flask test client. Codex juga membantu mengaudit README dan menguji pelacakan baris ditolak serta validasi kolom laporan. Codex membantu menambahkan transaksi lokal yang diuji di folder
 sementara, termasuk pembacaan ulang dari proses Python baru dan simulasi kegagalan
 penulisan laporan. Jalankan `python -m pytest -q` dalam lingkungan virtual untuk mengulang tes.

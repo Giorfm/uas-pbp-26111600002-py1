@@ -3,7 +3,8 @@
 from collections import Counter
 from datetime import date
 
-from cleaning import MOVEMENT_FIELDS, PRODUCT_FIELDS, clean_movements, clean_products
+from cleaning import clean_movements, clean_products
+from schemas import OUTPUT_FIELDS
 from services import top_sales
 from storage import OUTPUT, load_data, write_csv, write_json
 
@@ -34,13 +35,18 @@ def run_import(folder=OUTPUT, today=None):
         "produk": save_results(
             folder,
             "products",
-            (*PRODUCT_FIELDS, "stok_akhir"),
+            OUTPUT_FIELDS["products_clean.csv"],
             clean,
             rejected,
             warnings,
         ),
         "mutasi": save_results(
-            folder, "movements", MOVEMENT_FIELDS, valid, invalid, notes
+            folder,
+            "movements",
+            OUTPUT_FIELDS["movements_clean.csv"],
+            valid,
+            invalid,
+            notes,
         ),
     }
     write_json(folder / "import_summary.json", summary)
@@ -52,27 +58,17 @@ def save_reports(folder, inventory, clean, valid, suppliers, today=None):
     """Gunakan perhitungan yang sama untuk impor dan transaksi API."""
     write_csv(
         folder / "inventory_value.csv",
-        ("kategori", "nilai_persediaan"),
+        OUTPUT_FIELDS["inventory_value.csv"],
         inventory.category_values(clean),
     )
     write_csv(
         folder / "restock.csv",
-        (
-            "sku",
-            "nama_produk",
-            "stok_akhir",
-            "stok_minimum",
-            "kekurangan",
-            "satuan",
-            "supplier",
-            "tanggal_pesan",
-            "estimasi_tiba",
-        ),
+        OUTPUT_FIELDS["restock.csv"],
         inventory.restock_list(clean, suppliers, today or date.today()),
     )
     write_csv(
         folder / "top_sales.csv",
-        ("peringkat", "sku", "nama_produk", "jumlah_terjual", "satuan"),
+        OUTPUT_FIELDS["top_sales.csv"],
         top_sales(clean, valid),
     )
 

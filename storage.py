@@ -7,10 +7,18 @@ from pathlib import Path
 DATA = Path(__file__).resolve().parent / "data"
 
 
-def read_csv(path: Path) -> list[dict]:
+def read_csv(path: Path, required=()) -> list[dict]:
     """Baca semua baris tanpa mengubah nilai mentah."""
     with path.open(encoding="utf-8-sig", newline="") as source:
-        return list(csv.DictReader(source))
+        reader = csv.DictReader(source, strict=bool(required))
+        if required:
+            header = reader.fieldnames or []
+            if len(set(header)) != len(header) or not set(required).issubset(header):
+                raise ValueError(f"Header {path.name} tidak lengkap atau berulang.")
+        rows = list(reader)
+        if required and any(None in row or None in row.values() for row in rows):
+            raise ValueError(f"Jumlah kolom {path.name} tidak konsisten.")
+        return rows
 
 
 def load_data() -> tuple[list, list, list]:

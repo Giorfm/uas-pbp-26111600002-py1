@@ -1,6 +1,8 @@
 """Uji validasi dan rekonsiliasi saldo data awal."""
 
 import unittest
+from collections import Counter
+from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -52,12 +54,33 @@ class ImportTests(unittest.TestCase):
         self.assertIn("Tanggal", rejected[0]["alasan"])
         self.assertIn("jumlah", rejected[1]["alasan"])
 
-    def test_repeated_import_and_balances(self):
+    def test_rejected_rows_match_sources(self):
         with TemporaryDirectory() as temp:
             folder = Path(temp)
             summary = run_import(folder)
+            for key, name, source, count in [
+                ("produk", "products", self.products, 7),
+                ("mutasi", "movements", self.movements, 58),
+            ]:
+                rejected = read_csv(folder / f"{name}_rejected.csv")
+                accepted = read_csv(folder / f"{name}_clean.csv")
+                self.assertEqual(len(rejected), count)
+                self.assertEqual(len({row["baris"] for row in rejected}), count)
+                self.assertEqual(len(rejected) + len(accepted), len(source))
+                reasons = Counter(row["alasan"] for row in rejected)
+                self.assertEqual(reasons, summary[key]["alasan"])
+                for row in rejected:
+                    original = source[int(row["baris"]) - 2]
+                    self.assertTrue(row["alasan"].strip())
+                    self.assertEqual(original, {k: row[k] for k in original})
+
+    def test_repeated_import_and_balances(self):
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            today = date(2026, 12, 17)
+            summary = run_import(folder, today)
             before = {p.name: p.read_bytes() for p in folder.iterdir()}
-            run_import(folder)
+            run_import(folder, today)
             self.assertEqual(before, {p.name: p.read_bytes() for p in folder.iterdir()})
             self.assertEqual(summary["produk"]["total"], len(self.products))
             self.assertEqual(summary["mutasi"]["total"], len(self.movements))

@@ -4,20 +4,8 @@ import re
 from datetime import date
 
 from models import Product
+from schemas import MOVEMENT_FIELDS, PRODUCT_FIELDS
 from services import Inventory
-
-PRODUCT_FIELDS = (
-    "sku",
-    "nama_produk",
-    "kategori",
-    "satuan",
-    "harga_beli",
-    "harga_jual",
-    "stok_awal",
-    "stok_minimum",
-    "supplier_id",
-)
-MOVEMENT_FIELDS = ("movement_id", "tanggal", "sku", "jenis", "jumlah", "keterangan")
 
 
 def normalize_code(value: str) -> str:

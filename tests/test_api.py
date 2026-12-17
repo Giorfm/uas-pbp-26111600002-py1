@@ -84,6 +84,14 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(response.status_code, 405)
         self.assertTrue(response.is_json)
 
+    def test_invalid_report_returns_json(self):
+        with TemporaryDirectory() as temp, patch.dict(app.config, OUTPUT=Path(temp)):
+            path = Path(temp) / "restock.csv"
+            path.write_text("sku,stok_akhir\nBRK-001,0\n", encoding="utf-8")
+            response = self.client.get("/api/restock")
+            self.assertEqual(response.status_code, 503)
+            self.assertIn("error", response.json)
+
     def test_missing_output(self):
         with TemporaryDirectory() as temp, patch.dict(app.config, OUTPUT=Path(temp)):
             response = self.client.get("/api/impor")

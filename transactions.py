@@ -8,14 +8,13 @@ from threading import RLock
 from uuid import uuid4
 
 from cleaning import (
-    MOVEMENT_FIELDS,
-    PRODUCT_FIELDS,
     clean_products,
     number,
     required_fields,
 )
 from main import save_reports
 from models import Product
+from schemas import MOVEMENT_FIELDS, OUTPUT_FIELDS, PRODUCT_FIELDS
 from services import Inventory
 from storage import load_data, read_csv, write_csv
 
@@ -42,7 +41,7 @@ def active_folder(root):
 
 def load_rows(folder, filename, numbers):
     """Pulihkan bilangan yang disimpan sebagai teks dalam CSV."""
-    rows = read_csv(folder / filename)
+    rows = read_csv(folder / filename, required=OUTPUT_FIELDS[filename])
     for row in rows:
         for key in numbers:
             row[key] = int(row.get(key) or "")
@@ -79,7 +78,7 @@ def publish(root, inventory, products, moves, suppliers):
         stage = Path(temp) / "baru"
         stage.mkdir()
         write_csv(
-            stage / "products_clean.csv", (*PRODUCT_FIELDS, "stok_akhir"), products
+            stage / "products_clean.csv", OUTPUT_FIELDS["products_clean.csv"], products
         )
         write_csv(stage / "movements_clean.csv", MOVEMENT_FIELDS, moves)
         save_reports(stage, inventory, products, moves, suppliers)
