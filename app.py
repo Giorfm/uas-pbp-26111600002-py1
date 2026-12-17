@@ -1,14 +1,15 @@
-"""API JSON StokKu untuk membaca hasil impor dan laporan."""
+"""API JSON StokKu untuk mengelola stok dan laporan."""
 
 import csv
 import io
 import json
 from datetime import date
 
-from flask import Flask, Response, abort, jsonify, request
+from flask import Flask, Response, abort, g, jsonify, request
 from werkzeug.exceptions import HTTPException
 
-from storage import OUTPUT, load_data, read_csv
+from storage import OUTPUT, load_data
+from transactions import LOCK, InputError, active_folder, load_rows, update_inventory
 
 app = Flask(__name__, static_folder=None)
 app.config["OUTPUT"] = OUTPUT
@@ -47,6 +48,8 @@ def data_error(error):
 @app.before_request
 def validate_query():
     """Tolak parameter kosong, berulang, atau di luar daftar filter."""
+    LOCK.acquire()
+    g.locked = True
     if request.url_rule is None:
         return
     filters = {"products": {"q", "kategori"}, "movements": {"sku", "jenis"}}
@@ -59,13 +62,38 @@ def validate_query():
             )
 
 
+@app.teardown_request
+def release_lock(error):
+    """Lepaskan kunci setelah respons selesai, termasuk ketika terjadi error."""
+    if g.pop("locked", False):
+        LOCK.release()
+
+
 def output_rows(filename, numbers):
-    """Ubah kolom angka CSV menjadi bilangan JSON."""
-    rows = read_csv(app.config["OUTPUT"] / filename)
-    for row in rows:
-        for field in numbers:
-            row[field] = int(row.get(field) or "")
-    return rows
+    """Baca snapshot aktif dengan tipe bilangan yang sesuai."""
+    return load_rows(active_folder(app.config["OUTPUT"]), filename, numbers)
+
+
+@app.post("/api/produk")
+@app.patch("/api/produk/<sku>")
+@app.post("/api/mutasi")
+def change(sku=None):
+    """Tambah produk, ubah atribut atau catat mutasi hari ini."""
+    if not request.is_json:
+        abort(415, description="Gunakan Content-Type application/json.")
+    data = request.get_json(silent=True)
+    action = (
+        "edit"
+        if sku is not None
+        else "move"
+        if request.path == "/api/mutasi"
+        else "add"
+    )
+    try:
+        result = update_inventory(app.config["OUTPUT"], action, data, sku)
+    except InputError as error:
+        return jsonify(error=str(error)), error.status
+    return jsonify(result), 200 if action == "edit" else 201
 
 
 @app.get("/")
@@ -73,6 +101,7 @@ def index():
     """Tampilkan alamat yang dapat dibuka saat demonstrasi."""
     return jsonify(
         aplikasi="StokKu",
+        operasi=["POST /api/produk", "PATCH /api/produk/<sku>", "POST /api/mutasi"],
         endpoint=[
             "/api/data-awal",
             "/api/impor",
@@ -167,7 +196,7 @@ def report(name):
             row["estimasi_tiba"] = (today + lead).isoformat()
     if request.path.endswith(".csv"):
         buffer = io.StringIO()
-        with (app.config["OUTPUT"] / filename).open(
+        with (active_folder(app.config["OUTPUT"]) / filename).open(
             encoding="utf-8-sig", newline=""
         ) as source:
             fields = next(csv.reader(source), [])

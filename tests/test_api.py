@@ -80,7 +80,7 @@ class ApiTests(unittest.TestCase):
                 response = self.client.get(path)
                 self.assertEqual(response.status_code, code)
                 self.assertTrue(response.json["error"])
-        response = self.client.post("/api/produk")
+        response = self.client.delete("/api/produk")
         self.assertEqual(response.status_code, 405)
         self.assertTrue(response.is_json)
 

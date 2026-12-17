@@ -44,6 +44,12 @@ def run_import(folder=OUTPUT, today=None):
         ),
     }
     write_json(folder / "import_summary.json", summary)
+    save_reports(folder, inventory, clean, valid, suppliers, today)
+    return summary
+
+
+def save_reports(folder, inventory, clean, valid, suppliers, today=None):
+    """Gunakan perhitungan yang sama untuk impor dan transaksi API."""
     write_csv(
         folder / "inventory_value.csv",
         ("kategori", "nilai_persediaan"),
@@ -69,7 +75,6 @@ def run_import(folder=OUTPUT, today=None):
         ("peringkat", "sku", "nama_produk", "jumlah_terjual", "satuan"),
         top_sales(clean, valid),
     )
-    return summary
 
 
 if __name__ == "__main__":

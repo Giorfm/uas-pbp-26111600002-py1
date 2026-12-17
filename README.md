@@ -113,10 +113,62 @@ lead time pemasok dalam hari kalender. Jalankan ulang program untuk memperbarui 
 Peringkat penjualan mengabaikan barang rusak dan mutasi yang ditolak. Jika jumlah
 terjual sama, SKU yang lebih kecil secara alfabetis didahulukan.
 
+## Menulis data lewat API
+
+Jalankan satu server lokal. Di terminal PowerShell kedua, sesuaikan alamat dengan
+port yang muncul di terminal server. Contoh berikut menyimpan data sungguhan.
+Jalankan satu kali agar transaksi tidak tercatat dua kali.
+
+```powershell
+$api = 'http://127.0.0.1:8765/api'
+$produk = @{
+    sku = 'DEMO-01'
+    nama_produk = 'Kopi Bubuk 100g'
+    kategori = 'Minuman'
+    satuan = 'pak'
+    harga_beli = 12000
+    harga_jual = 15000
+    stok_awal = 10
+    stok_minimum = 5
+    supplier_id = 'SUP01'
+}
+Invoke-RestMethod -Method Post -Uri "$api/produk" -ContentType 'application/json' -Body ($produk | ConvertTo-Json)
+Invoke-RestMethod -Method Patch -Uri "$api/produk/DEMO-01" -ContentType 'application/json' -Body '{"harga_jual":16000}'
+Invoke-RestMethod -Method Post -Uri "$api/mutasi" -ContentType 'application/json' -Body '{"sku":"DEMO-01","jenis":"KELUAR","jumlah":7,"keterangan":"Penjualan"}'
+Invoke-RestMethod -Uri "$api/produk/DEMO-01"
+```
+
+| Metode dan alamat | Hasil contoh | Cuplikan respons |
+|---|---|---|
+| POST /api/produk | 201, produk baru | `{"data":{"sku":"DEMO-01"},"stok_akhir":10}` |
+| PATCH /api/produk/DEMO-01 | 200, harga berubah | `{"data":{"harga_jual":16000},"stok_akhir":10}` |
+| POST /api/mutasi | 201, perlu restock dua pak | `{"data":{"jenis":"KELUAR","jumlah":7},"stok_akhir":3}` |
+
+Harga dan jumlah memakai bilangan bulat JSON. Harga jual di bawah harga beli
+menghasilkan pesan di `peringatan`. SKU ganda menghasilkan HTTP 409. PATCH hanya
+mengubah atribut produk selain SKU dan stok awal atau akhir. Gunakan MASUK atau
+KELUAR untuk mengubah stok. Server menentukan ID dan tanggal mutasi. Jika jumlah
+keluar melebihi stok, respons HTTP 400 berisi `{"error":"Stok tidak mencukupi."}`.
+
+### Penyimpanan lokal
+
+`transactions.py` menyiapkan dua CSV data dan tiga laporan di folder sementara
+sebelum mengganti `output/lokal/`. API dan ekspor CSV membaca versi ini setelah
+perubahan pertama. Versi sebelumnya disimpan di `output/.stokku-backup/`.
+Kedua folder diabaikan Git. Salin folder lokal secara terpisah jika pindah komputer.
+Impor ulang dengan `main.py` hanya membuat ulang hasil awal. Endpoint
+`/api/impor` dan `/api/data-awal` selalu menggambarkan dataset awal.
+
+Jalankan hanya satu proses server karena kunci transaksi hanya berlaku di dalam
+proses tersebut. Jalankan impor saat server berhenti. Gunakan API di komputer
+lokal karena belum ada autentikasi.
+
 ## Penggunaan AI
 
 ChatGPT (Codex) membantu membaca panduan, memeriksa data, menyusun desain, menulis
 kode impor, laporan, API Flask, dokumentasi dan tes. Ketiga laporan diperiksa ulang dengan
 kueri SQLite terpisah atas CSV bersih. Verifikasi mencakup penghitungan ulang saldo tiap SKU,
 perbandingan file hasil dua impor, pemeriksaan Ruff dan uji filter, respons error dan ekspor CSV dengan
-Flask test client. Jalankan `python -m pytest -q` dalam lingkungan virtual untuk mengulang tes.
+Flask test client. Codex membantu menambahkan transaksi lokal yang diuji di folder
+sementara, termasuk pembacaan ulang dari proses Python baru dan simulasi kegagalan
+penulisan laporan. Jalankan `python -m pytest -q` dalam lingkungan virtual untuk mengulang tes.
